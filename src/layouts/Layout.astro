@@ -218,6 +218,14 @@ const structuredData = {
         document.querySelector<HTMLElement>("[data-portrait]")?.style.removeProperty("view-transition-name");
       });
 
+      if (import.meta.env.DEV) {
+        // Pages without React islands lack the Fast Refresh preamble the dev React build expects.
+        const refresh = window as unknown as Record<string, unknown>;
+        refresh.$RefreshReg$ ??= () => {};
+        refresh.$RefreshSig$ ??= () => (type: unknown) => type;
+        void import("@/lib/agentation");
+      }
+
       if (import.meta.env.PROD) {
         const analytics = new OpenPanel({
           clientId: "9b856dbc-28e4-492d-a7f7-9b6ca082d026",
