@@ -17,6 +17,7 @@ pnpm-debug.log*
 .env*
 !.env.example
 .dev.vars*
+mise.local.toml
 .wrangler/
 
 # macOS-specific files
