@@ -2,7 +2,6 @@
 import "@/styles/global.css";
 import type { ImageMetadata } from "astro";
 import { ClientRouter } from "astro:transitions";
-import ProductTags from "@/components/ProductTags";
 import { author } from "@/lib/site";
 
 interface Props {
@@ -191,7 +190,6 @@ const structuredData = {
     >
       <slot />
     </main>
-    <ProductTags client:load />
     <script>
       import { OpenPanel } from "@openpanel/web";
 
